@@ -3,7 +3,7 @@
 <div align="center">
 
 ![XIdentity](https://img.shields.io/badge/XIdentity-Sovereign%20Biometrics-E31937?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTIgMkw0IDE0SDIwTDEyIDJaIiBmaWxsPSIjRTMxOTM3Ii8+PC9zdmc+)
-![Status](https://img.shields.io/badge/Status-Alpha%20%2F%20Invite%20Only-000000?style=for-the-badge&labelColor=1A1A1A)
+![Status](https://img.shields.io/badge/Status-Ideation%20%2F%20Prototype-000000?style=for-the-badge&labelColor=1A1A1A)
 ![License](https://img.shields.io/badge/License-Proprietary-ffffff?style=for-the-badge&labelColor=1A1A1A)
 ![PQC](https://img.shields.io/badge/Crypto-ML--KEM%20%7C%20ML--DSA%20(NIST%20PQC)-00F0FF?style=for-the-badge&labelColor=0A0A0A)
 
@@ -50,7 +50,7 @@ XIdentity is built from **first principles** for the quantum age: identity groun
 
 ## 🔩 Hardware Products
 
-### `XIDENTITY CARD` — $199
+### `XIDENTITY CARD`
 > NFC · Quantum Secure Element · Aerospace Titanium
 
 An ISO-standard form factor card embedding a quantum secure element, sub-dermal vascular scanner, and QRNG chip. Drop-in replacement for physical access cards, payment cards, and ID documents — with a quantum-biometric authentication layer.
@@ -66,7 +66,7 @@ Material     : Aerospace-grade titanium + ceramic composite
 
 ---
 
-### `XIDENTITY RING` — $299
+### `XIDENTITY RING`
 > Continuous Vitals Auth · Always-On · Titanium
 
 A wearable ring form factor providing continuous passive biometric authentication via heart-rate variability, vascular pulse geometry, and galvanic skin response. Enables zero-friction, always-on identity presence detection.
@@ -82,7 +82,7 @@ Material     : Grade-5 titanium
 
 ---
 
-### `XIDENTITY CHIP` — Invite Only *(Beta)*
+### `XIDENTITY CHIP` *(Concept)*
 > Subdermal Implant · Neural-Interface Ready · Maximum Sovereignty
 
 The most sovereign identity primitive possible: a subdermal quantum-biometric chip implanted in the hand. Provides frictionless authentication without any external device, and is designed for eventual Neuralink BCI integration.
