@@ -3,19 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XIdentity | Sovereign Quantum Biometrics</title>
+    <title>XIDENTITY | Sovereign Quantum Biometrics</title>
     
     <!-- SEO & Meta -->
     <meta name="description" content="Quantum-biometric sovereign identity for X Payments, Grok, Tesla, Starlink & Neuralink. Secured by Physics.">
     <meta name="theme-color" content="#000000">
 
+    <!-- Tailwind & Fonts -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="style.css" rel="stylesheet">
-    
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;800&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
     
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -25,8 +23,6 @@
             theme: {
                 extend: {
                     colors: {
-                        black: '#000000',
-                        white: '#FFFFFF',
                         xred: '#E31937',
                         xblue: '#00F0FF',
                         dark: '#050505',
@@ -34,503 +30,363 @@
                         border: '#1A1A1A',
                     },
                     fontFamily: {
-                        sans: ['Space Grotesk', 'Inter', 'sans-serif'],
+                        sans: ['Space Grotesk', 'sans-serif'],
                         body: ['Inter', 'sans-serif'],
-                        mono: ['Courier New', 'monospace'],
                     },
                     letterSpacing: {
-                        widest: '.25em',
-                        wider: '.15em',
-                        wide: '.05em',
+                        'ultra-wide': '0.35em',
                     }
                 }
             }
         }
     </script>
+
+    <style>
+        /* Custom V2 CSS */
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .nav-link {
+            font-family: 'Space Grotesk', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .sharp-edge {
+            border-radius: 0 !important;
+        }
+
+        .glow-red {
+            box-shadow: 0 0 20px rgba(227, 25, 55, 0.2);
+        }
+
+        .glow-blue {
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+        }
+
+        .mask-gradient {
+            mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        }
+
+        /* Scanline Animation */
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 5;
+            background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0) 100%);
+            opacity: 0.1;
+            position: absolute;
+            bottom: 100%;
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { bottom: 100%; }
+            100% { bottom: -100px; }
+        }
+
+        /* Custom Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nav link hover */
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #E31937;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
 </head>
-<body class="bg-black text-white font-body antialiased overflow-x-hidden selection:bg-xred selection:text-black">
+<body class="antialiased selection:bg-xred selection:text-black">
 
     <!-- Quantum Background Effect -->
-    <canvas id="quantum-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-40"></canvas>
+    <canvas id="quantum-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-30"></canvas>
 
     <!-- Navigation -->
-    <nav class="fixed w-full top-0 z-50 bg-black/80 backdrop-blur-md border-b border-border transition-all duration-300" id="navbar">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <nav class="fixed w-full top-0 z-50 transition-all duration-500 border-b border-transparent" id="navbar">
+        <div class="max-w-[1400px] mx-auto px-8 md:px-12 h-24 flex items-center justify-between">
             <a href="#" class="flex items-center space-x-2 group">
-                <span class="text-2xl font-sans font-bold tracking-widest text-white group-hover:text-xred transition-colors duration-300">XIDENTITY</span>
+                <span class="text-xl font-bold tracking-[0.4em] text-white">XIDENTITY</span>
             </a>
             
-            <div class="hidden md:flex space-x-8 items-center">
-                <a href="#technology" class="text-xs uppercase tracking-widest text-gray-400 hover:text-white transition-colors duration-300">Technology</a>
-                <a href="#hardware" class="text-xs uppercase tracking-widest text-gray-400 hover:text-white transition-colors duration-300">Hardware</a>
-                <a href="#ecosystem" class="text-xs uppercase tracking-widest text-gray-400 hover:text-white transition-colors duration-300">Ecosystem</a>
-                <a href="#security" class="text-xs uppercase tracking-widest text-gray-400 hover:text-white transition-colors duration-300">Security</a>
-                <a href="#vision" class="text-xs uppercase tracking-widest text-gray-400 hover:text-white transition-colors duration-300">Vision</a>
-                <a href="#early-access" class="border border-xred text-xred px-6 py-2 text-xs uppercase tracking-widest hover:bg-xred hover:text-black transition-all duration-300">Request Access</a>
+            <div class="hidden md:flex space-x-12 items-center">
+                <a href="#technology" class="nav-link relative text-[10px] tracking-widest text-gray-400 hover:text-white transition-colors duration-300">Technology</a>
+                <a href="#hardware" class="nav-link relative text-[10px] tracking-widest text-gray-400 hover:text-white transition-colors duration-300">Hardware</a>
+                <a href="#security" class="nav-link relative text-[10px] tracking-widest text-gray-400 hover:text-white transition-colors duration-300">Security</a>
+                <a href="#early-access" class="bg-xred text-white px-8 py-3 text-[10px] font-bold tracking-widest uppercase hover:bg-white hover:text-black transition-all duration-500 sharp-edge glow-red">Request Access</a>
             </div>
 
-            <!-- Mobile Menu Toggle -->
-            <button class="md:hidden text-white focus:outline-none" id="mobile-menu-btn">
+            <button class="md:hidden text-white" id="mobile-menu-btn">
                 <i class="fas fa-bars text-xl"></i>
             </button>
-        </div>
-        <!-- Mobile Menu -->
-        <div class="md:hidden bg-black border-b border-border hidden absolute w-full left-0 top-20" id="mobile-menu">
-            <div class="flex flex-col px-6 py-4 space-y-4">
-                <a href="#technology" class="text-xs uppercase tracking-widest text-gray-400 hover:text-white mobile-link">Technology</a>
-                <a href="#hardware" class="text-xs uppercase tracking-widest text-gray-400 hover:text-white mobile-link">Hardware</a>
-                <a href="#ecosystem" class="text-xs uppercase tracking-widest text-gray-400 hover:text-white mobile-link">Ecosystem</a>
-                <a href="#security" class="text-xs uppercase tracking-widest text-gray-400 hover:text-white mobile-link">Security</a>
-                <a href="#vision" class="text-xs uppercase tracking-widest text-gray-400 hover:text-white mobile-link">Vision</a>
-            </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <header class="relative min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20 z-10 overflow-hidden">
-        <!-- Abstract Graphic element -->
-        <div class="absolute inset-0 z-0 flex justify-center items-center opacity-30">
-            <div class="w-[800px] h-[800px] border-[1px] border-border rounded-full flex justify-center items-center animate-pulse-slow">
-                <div class="w-[600px] h-[600px] border-[1px] border-border rounded-full flex justify-center items-center">
-                    <div class="w-[400px] h-[400px] border-[1px] border-xblue/20 rounded-full"></div>
-                </div>
-            </div>
-        </div>
+    <header class="relative min-h-screen flex flex-col justify-center items-center px-4 pt-20 z-10 overflow-hidden">
+        <div class="scanline"></div>
+        
+        <!-- Abstract Background Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-xred/5 blur-[120px] rounded-full pointer-events-none"></div>
 
-        <div class="z-10 max-w-5xl mx-auto flex flex-col items-center">
-            <div class="mb-4 relative group cursor-pointer">
-                <div class="absolute -inset-1 bg-gradient-to-r from-xred to-xblue opacity-20 blur group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
-                <h1 class="text-7xl md:text-[9rem] font-sans font-bold tracking-tighter leading-none relative z-10 text-transparent bg-clip-text bg-white drop-shadow-lg">
+        <div class="text-center max-w-5xl mx-auto reveal active">
+            <div class="mb-6">
+                <h1 class="text-[12vw] md:text-[9rem] font-bold tracking-tighter leading-none text-white drop-shadow-2xl">
                     X<span class="text-xred">I</span>DENTITY
                 </h1>
             </div>
-
-            <div class="mb-4 text-xs uppercase tracking-widest font-mono text-xblue border border-xblue/30 px-4 py-1 bg-xblue/5">
-                ⬡ Quantum-Resistant &nbsp;·&nbsp; On-Device &nbsp;·&nbsp; Sovereign &nbsp;·&nbsp; Physics-Backed
-            </div>
             
-            <h2 class="text-2xl md:text-5xl font-sans font-light tracking-wide mb-6 uppercase text-center">
-                Your Identity. <span class="text-xred font-semibold">Secured by Physics.</span>
-            </h2>
-            
-            <p class="text-gray-400 max-w-2xl text-sm md:text-base font-body tracking-wider mb-8 text-center leading-relaxed">
-                Quantum-biometric sovereign identity for X Payments, Grok, Tesla, Starlink &amp; Neuralink.
-            </p>
-
-            <!-- Elon / Quantum Reference Block -->
-            <div class="max-w-3xl mb-12 border border-xred/20 bg-xred/5 px-8 py-6 relative">
-                <div class="absolute top-0 left-0 w-1 h-full bg-xred"></div>
-                <p class="text-xs uppercase tracking-widest text-xred font-bold mb-3 font-mono">// First-Principles Security</p>
-                <p class="text-gray-300 text-sm leading-relaxed">
-                    As Elon Musk has highlighted regarding quantum computing threats to cryptography, the future demands identity systems that are quantum-resistant from day one. XIdentity fuses multi-modal biometrics with true <span class="text-white font-semibold">Quantum Random Number Generation (QRNG)</span> and <span class="text-white font-semibold">Post-Quantum Cryptography (ML-KEM, ML-DSA)</span> — all processed entirely on-device for maximum privacy and zero cloud exposure.
+            <div class="space-y-8">
+                <h2 class="text-2xl md:text-5xl font-light tracking-wide uppercase">
+                    Your Identity. <span class="text-xred font-bold">Secured by Physics.</span>
+                </h2>
+                
+                <p class="text-gray-400 max-w-2xl mx-auto text-xs md:text-sm tracking-[0.2em] uppercase leading-relaxed">
+                    Quantum-biometric sovereign identity for the X ecosystem.
                 </p>
-            </div>
-            
-            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 w-full sm:w-auto">
-                <a href="#hardware" class="btn-primary w-full sm:w-auto text-center border border-white bg-white text-black px-10 py-4 text-xs uppercase tracking-widest font-bold hover:bg-black hover:text-white hover:border-white transition-all duration-300">
-                    Explore Hardware
-                </a>
-                <a href="#early-access" class="btn-secondary w-full sm:w-auto text-center border border-xred bg-transparent text-xred px-10 py-4 text-xs uppercase tracking-widest font-bold hover:bg-xred hover:text-black transition-all duration-300 flex items-center justify-center space-x-2">
-                    <i class="fas fa-lock text-[10px]"></i>
-                    <span>Request Access</span>
-                </a>
+
+                <!-- Elon Reference -->
+                <div class="pt-8 flex flex-col items-center">
+                    <div class="w-12 h-[1px] bg-xred mb-6"></div>
+                    <p class="text-[9px] md:text-[10px] text-gray-500 max-w-lg mx-auto tracking-widest leading-loose">
+                        "THE FUTURE DEMANDS IDENTITY SYSTEMS THAT ARE QUANTUM-RESISTANT FROM DAY ONE." <br>
+                        — ARCHITECTED FOR THE POST-QUANTUM ERA.
+                    </p>
+                </div>
+
+                <div class="pt-12 flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8">
+                    <a href="#hardware" class="w-full sm:w-auto border border-white bg-white text-black px-12 py-5 text-[10px] font-bold tracking-[0.2em] uppercase hover:bg-black hover:text-white transition-all duration-500 sharp-edge">
+                        Explore Hardware
+                    </a>
+                    <a href="#early-access" class="w-full sm:w-auto border border-border bg-transparent text-white px-12 py-5 text-[10px] font-bold tracking-[0.2em] uppercase hover:border-xred hover:text-xred transition-all duration-500 sharp-edge">
+                        Request Early Access
+                    </a>
+                </div>
             </div>
         </div>
 
-        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce z-10">
-            <a href="#problem" class="text-white/50 hover:text-white transition-colors duration-300">
-                <i class="fas fa-chevron-down text-xl"></i>
-            </a>
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-4 opacity-30">
+            <span class="text-[9px] tracking-widest uppercase">Scroll</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-white to-transparent"></div>
         </div>
     </header>
 
-    <!-- Problem Section -->
-    <section id="problem" class="py-32 relative z-10 bg-dark border-y border-border">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                <div>
-                    <h3 class="text-xred text-xs uppercase tracking-widest mb-4 font-bold">// The Threat Landscape</h3>
-                    <h2 class="text-4xl md:text-5xl font-sans font-light tracking-wide mb-8 uppercase">Legacy Identity is <span class="font-bold">Obsolete.</span></h2>
+    <!-- The Threat -->
+    <section id="problem" class="py-40 bg-black border-y border-border/50 relative z-10">
+        <div class="max-w-7xl mx-auto px-8 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+                <div class="reveal">
+                    <h3 class="text-xred text-[10px] font-bold tracking-[0.3em] mb-6">// THE EXISTENTIAL THREAT</h3>
+                    <h2 class="text-4xl md:text-6xl font-light tracking-tight mb-12">LEGACY SYSTEMS ARE <span class="font-bold">BROKEN.</span></h2>
                     
-                    <div class="space-y-8">
-                        <div class="flex flex-col border-l-2 border-border pl-6 hover:border-xred transition-colors duration-300">
-                            <h4 class="text-xl font-sans tracking-wider mb-2 uppercase">Deepfake Proliferation</h4>
-                            <p class="text-gray-400 text-sm leading-relaxed">AI-generated synthetic media has rendered pixel-based biometric verification obsolete. Cameras, voice scanners, and face-ID systems can be spoofed with commodity hardware. Proof of personhood must be grounded in physics — not software.</p>
+                    <div class="space-y-12">
+                        <div class="group border-l border-white/10 pl-8 hover:border-xred transition-colors duration-500">
+                            <h4 class="text-lg tracking-widest mb-4">DEEPFAKE ASCENDANCY</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed tracking-wide">AI synthetic media has decoupled voice and image from human presence. Legacy biometrics are now mere software vulnerabilities.</p>
                         </div>
-                        <div class="flex flex-col border-l-2 border-border pl-6 hover:border-xred transition-colors duration-300">
-                            <h4 class="text-xl font-sans tracking-wider mb-2 uppercase">The Quantum Threat — Acknowledged</h4>
-                            <p class="text-gray-400 text-sm leading-relaxed">Shor's algorithm on near-term quantum hardware will break RSA-2048 and ECC in hours. Elon Musk and leading cryptographers have flagged this as an existential risk to financial and communications infrastructure. Every classical identity system is already compromised in the "harvest now, decrypt later" paradigm.</p>
-                        </div>
-                        <div class="flex flex-col border-l-2 border-border pl-6 hover:border-xred transition-colors duration-300">
-                            <h4 class="text-xl font-sans tracking-wider mb-2 uppercase">Centralized Single Points of Failure</h4>
-                            <p class="text-gray-400 text-sm leading-relaxed">Your identity is rented from corporations — SSOs, OAuth providers, and password databases that monetize your access and fail catastrophically when breached. Sovereignty requires on-device, self-custodied identity primitives with no cloud dependency.</p>
+                        <div class="group border-l border-white/10 pl-8 hover:border-xred transition-colors duration-500">
+                            <h4 class="text-lg tracking-widest mb-4">THE QUANTUM DECRYPTION</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed tracking-wide">Classical encryption will fail. "Harvest Now, Decrypt Later" is the current reality for every major identity provider.</p>
                         </div>
                     </div>
                 </div>
-                <div class="relative h-[500px] bg-black border border-border flex items-center justify-center overflow-hidden">
-                    <!-- Placeholder for Generated Image: e.g. "image(2).jpg" showing futuristic threat map or data breach visualization -->
-                    <div class="absolute inset-0 opacity-20 bg-[url('public/image(2).jpg')] bg-cover bg-center mix-blend-luminosity"></div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-                    <div class="text-center z-10">
-                        <i class="fas fa-shield-virus text-6xl text-xred mb-4 opacity-80"></i>
-                        <p class="text-xred text-xs uppercase tracking-widest font-mono">System Compromised</p>
+                <div class="relative group reveal">
+                    <div class="absolute -inset-1 bg-xred/20 opacity-0 group-hover:opacity-100 blur transition duration-1000"></div>
+                    <div class="relative bg-surface border border-border p-1">
+                        <div class="h-[500px] overflow-hidden">
+                            <img src="public/image(2).jpg" alt="Threat Landscape" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000 opacity-40">
+                        </div>
+                        <div class="absolute top-8 right-8 text-[10px] font-mono text-xred animate-pulse">SYSTEM_VULNERABLE</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Solution Section -->
-    <section id="technology" class="py-32 relative z-10">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center max-w-3xl mx-auto mb-20">
-                <h3 class="text-xblue text-xs uppercase tracking-widest mb-4 font-bold">// The Architecture</h3>
-                <h2 class="text-4xl md:text-5xl font-sans font-light tracking-wide mb-6 uppercase">Quantum Biometric <span class="font-bold">Core</span></h2>
-                <p class="text-gray-400 text-sm leading-relaxed">We measure the unforgeable quantum states of human biology. Your identity is bound to physical reality, processed entirely on-device, and shielded by NIST-standardized post-quantum cryptographic primitives.</p>
+    <!-- Technology -->
+    <section id="technology" class="py-40 relative z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-8 md:px-12">
+            <div class="text-center max-w-3xl mx-auto mb-32 reveal">
+                <h3 class="text-xblue text-[10px] font-bold tracking-[0.3em] mb-6">// THE CORE ARCHITECTURE</h3>
+                <h2 class="text-4xl md:text-6xl font-light tracking-tight mb-8">SECURED BY <span class="font-bold">PHYSICS.</span></h2>
+                <p class="text-gray-500 text-sm leading-relaxed tracking-widest uppercase">Raw biometric quantum states, processed on-device, protected by post-quantum primitives.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-                <div class="bg-surface border border-border p-8 hover:border-xblue transition-colors duration-500 group relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-16 h-16 bg-xblue/5 blur-2xl group-hover:bg-xblue/20 transition-all duration-500"></div>
-                    <i class="fas fa-fingerprint text-3xl text-white mb-6 group-hover:text-xblue transition-colors duration-300"></i>
-                    <h4 class="text-lg font-sans tracking-wider mb-4 uppercase font-bold">Sub-dermal Biometrics</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed">Multi-spectral imaging captures hemoglobin concentration, vascular geometry, and sub-dermal neural response — quantum states impossible to replicate synthetically or spoof with deepfake technology.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-1 reveal">
+                <!-- Tech 1 -->
+                <div class="bg-surface/50 border border-border p-12 hover:bg-dark transition-all duration-500 group relative">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+                        <span class="text-4xl font-bold">01</span>
+                    </div>
+                    <i class="fas fa-fingerprint text-2xl text-xred mb-8"></i>
+                    <h4 class="text-xl tracking-widest mb-6 font-bold">VASCULAR MAPPING</h4>
+                    <p class="text-gray-500 text-xs leading-loose tracking-wider">Multi-spectral imaging of sub-dermal hemoglobin concentration. A biological state impossible to replicate synthetically.</p>
                 </div>
-
-                <div class="bg-surface border border-border p-8 hover:border-xblue transition-colors duration-500 group relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-16 h-16 bg-xblue/5 blur-2xl group-hover:bg-xblue/20 transition-all duration-500"></div>
-                    <i class="fas fa-dice text-3xl text-white mb-6 group-hover:text-xblue transition-colors duration-300"></i>
-                    <h4 class="text-lg font-sans tracking-wider mb-4 uppercase font-bold">True QRNG</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed">On-chip Quantum Random Number Generator derives entropy from quantum shot noise — not pseudo-random algorithms. Every key, every session, every authentication event is seeded by genuine physical randomness.</p>
-                    <span class="mt-4 inline-block text-xblue text-xs font-mono uppercase tracking-widest border border-xblue/30 px-2 py-1">ML-KEM / ML-DSA</span>
+                <!-- Tech 2 -->
+                <div class="bg-surface/50 border border-border p-12 hover:bg-dark transition-all duration-500 group relative">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+                        <span class="text-4xl font-bold">02</span>
+                    </div>
+                    <i class="fas fa-dice text-2xl text-xblue mb-8"></i>
+                    <h4 class="text-xl tracking-widest mb-6 font-bold">TRUE QRNG</h4>
+                    <p class="text-gray-500 text-xs leading-loose tracking-wider">Entropy derived from quantum shot noise. Every authentication key is seeded by genuine physical randomness.</p>
                 </div>
-
-                <div class="bg-surface border border-border p-8 hover:border-xblue transition-colors duration-500 group relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-16 h-16 bg-xblue/5 blur-2xl group-hover:bg-xblue/20 transition-all duration-500"></div>
-                    <i class="fas fa-microchip text-3xl text-white mb-6 group-hover:text-xblue transition-colors duration-300"></i>
-                    <h4 class="text-lg font-sans tracking-wider mb-4 uppercase font-bold">ZK On-Device Enclave</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed">Raw biometrics never leave hardware. An EAL7+ secure enclave generates ephemeral Zero-Knowledge proofs — verifying your identity externally without exposing any biometric data whatsoever.</p>
+                <!-- Tech 3 -->
+                <div class="bg-surface/50 border border-border p-12 hover:bg-dark transition-all duration-500 group relative">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+                        <span class="text-4xl font-bold">03</span>
+                    </div>
+                    <i class="fas fa-shield-halved text-2xl text-white mb-8"></i>
+                    <h4 class="text-xl tracking-widest mb-6 font-bold">PQC ENCLAVE</h4>
+                    <p class="text-gray-500 text-xs leading-loose tracking-wider">ML-KEM and ML-DSA implementations protecting every transaction against current and future quantum attacks.</p>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- PQC Tech Stack Banner -->
-            <div class="border border-xblue/20 bg-xblue/5 p-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+    <!-- Hardware -->
+    <section id="hardware" class="py-40 bg-dark/50 relative z-10">
+        <div class="max-w-7xl mx-auto px-8 md:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 reveal">
                 <div>
-                    <p class="text-xblue text-xs font-mono uppercase tracking-widest mb-1">Encryption</p>
-                    <p class="text-white text-sm font-bold">ML-KEM-1024</p>
-                    <p class="text-gray-600 text-xs">NIST FIPS 203</p>
+                    <h3 class="text-white text-[10px] font-bold tracking-[0.3em] mb-6">// PRECISION HARDWARE</h3>
+                    <h2 class="text-4xl md:text-6xl font-light tracking-tight">IDENTITY <span class="font-bold text-xred">PRIMITIVES.</span></h2>
                 </div>
-                <div>
-                    <p class="text-xblue text-xs font-mono uppercase tracking-widest mb-1">Signatures</p>
-                    <p class="text-white text-sm font-bold">ML-DSA-87</p>
-                    <p class="text-gray-600 text-xs">NIST FIPS 204</p>
-                </div>
-                <div>
-                    <p class="text-xblue text-xs font-mono uppercase tracking-widest mb-1">Entropy</p>
-                    <p class="text-white text-sm font-bold">True QRNG</p>
-                    <p class="text-gray-600 text-xs">Quantum Shot Noise</p>
-                </div>
-                <div>
-                    <p class="text-xblue text-xs font-mono uppercase tracking-widest mb-1">Processing</p>
-                    <p class="text-white text-sm font-bold">100% On-Device</p>
-                    <p class="text-gray-600 text-xs">Zero Cloud Exposure</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Biometric Iris Section -->
-    <section id="biometrics" class="relative z-10 overflow-hidden min-h-screen flex items-center">
-        <!-- Full-bleed iris background -->
-        <div class="absolute inset-0">
-            <div class="absolute inset-0 bg-[url('public/image(4).jpg')] bg-cover bg-center scale-105"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/20"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/60"></div>
-        </div>
-
-        <!-- Animated scan line -->
-        <div class="absolute inset-0 z-10 pointer-events-none overflow-hidden">
-            <div class="iris-scanline"></div>
-        </div>
-
-        <div class="relative z-20 max-w-7xl mx-auto px-6 py-32 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-                <h3 class="text-xblue text-xs uppercase tracking-widest mb-4 font-bold">// Liveness Detection</h3>
-                <h2 class="text-5xl md:text-6xl font-sans font-bold tracking-tighter uppercase mb-6 leading-none">
-                    The Eye<br>
-                    <span class="text-xred">Never Lies.</span>
-                </h2>
-                <p class="text-gray-300 text-base leading-relaxed mb-10 max-w-lg">
-                    XIdentity's multi-spectral iris scanner operates at 940nm near-infrared wavelength — invisible to cameras, impervious to printed photos, silicone replicas, or deepfake screens. It reads the living vascular map behind your iris, not the surface.
-                </p>
-
-                <div class="space-y-4 mb-10">
-                    <div class="flex items-start space-x-4">
-                        <div class="w-1 h-1 bg-xblue mt-2 flex-shrink-0 shadow-[0_0_6px_#00F0FF]"></div>
-                        <p class="text-gray-400 text-sm uppercase tracking-widest">Sub-250ms authentication latency</p>
-                    </div>
-                    <div class="flex items-start space-x-4">
-                        <div class="w-1 h-1 bg-xblue mt-2 flex-shrink-0 shadow-[0_0_6px_#00F0FF]"></div>
-                        <p class="text-gray-400 text-sm uppercase tracking-widest">FAR: 1 in 1.2 million — certified</p>
-                    </div>
-                    <div class="flex items-start space-x-4">
-                        <div class="w-1 h-1 bg-xblue mt-2 flex-shrink-0 shadow-[0_0_6px_#00F0FF]"></div>
-                        <p class="text-gray-400 text-sm uppercase tracking-widest">Works in full darkness & direct sunlight</p>
-                    </div>
-                    <div class="flex items-start space-x-4">
-                        <div class="w-1 h-1 bg-xred mt-2 flex-shrink-0 shadow-[0_0_6px_#E31937]"></div>
-                        <p class="text-gray-400 text-sm uppercase tracking-widest">Zero cloud transmission — ever</p>
-                    </div>
-                </div>
-
-                <div class="flex items-center space-x-6">
-                    <div class="text-center">
-                        <span class="text-4xl font-sans font-bold text-white block">99.998<span class="text-xblue text-2xl">%</span></span>
-                        <span class="text-gray-600 text-xs uppercase tracking-widest">Accuracy</span>
-                    </div>
-                    <div class="w-[1px] h-12 bg-border"></div>
-                    <div class="text-center">
-                        <span class="text-4xl font-sans font-bold text-white block">&lt;250<span class="text-xblue text-2xl">ms</span></span>
-                        <span class="text-gray-600 text-xs uppercase tracking-widest">Auth Speed</span>
-                    </div>
-                    <div class="w-[1px] h-12 bg-border"></div>
-                    <div class="text-center">
-                        <span class="text-4xl font-sans font-bold text-white block">0<span class="text-xred text-2xl">%</span></span>
-                        <span class="text-gray-600 text-xs uppercase tracking-widest">Cloud Data</span>
-                    </div>
-                </div>
+                <p class="text-gray-600 text-[9px] tracking-widest uppercase mb-2">IDEATION STAGE · Q4 2026</p>
             </div>
 
-            <!-- Right side: annotated iris graphic -->
-            <div class="hidden lg:flex justify-end items-center">
-                <div class="relative w-80 h-80">
-                    <!-- Outer ring -->
-                    <div class="absolute inset-0 border border-xblue/30 rounded-full animate-spin-slow"></div>
-                    <div class="absolute inset-4 border border-xred/20 rounded-full"></div>
-                    <!-- Center glow -->
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <div class="w-16 h-16 bg-xblue/10 rounded-full shadow-[0_0_40px_rgba(0,240,255,0.4)] flex items-center justify-center">
-                            <i class="fas fa-eye text-xblue text-2xl opacity-80"></i>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 reveal">
+                <!-- Card -->
+                <div class="group">
+                    <div class="aspect-[4/5] bg-black border border-border p-8 flex items-center justify-center relative overflow-hidden transition-all duration-700 hover:border-xred/50">
+                        <img src="public/xidentity_card.png" alt="XIdentity Card" class="w-full h-auto object-contain opacity-80 group-hover:scale-110 group-hover:opacity-100 transition-all duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="text-lg tracking-[0.2em] font-bold mb-2">XIDENTITY CARD</h4>
+                        <p class="text-gray-500 text-[10px] tracking-widest uppercase">NFC · QUANTUM SECURE ELEMENT</p>
+                    </div>
+                </div>
+                <!-- Ring -->
+                <div class="group">
+                    <div class="aspect-[4/5] bg-black border border-border p-8 flex items-center justify-center relative overflow-hidden transition-all duration-700 hover:border-xblue/50">
+                        <img src="public/xidentity_ring.png" alt="XIdentity Ring" class="w-full h-auto object-contain opacity-80 group-hover:scale-110 group-hover:opacity-100 transition-all duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="text-lg tracking-[0.2em] font-bold mb-2">XIDENTITY RING</h4>
+                        <p class="text-gray-500 text-[10px] tracking-widest uppercase">CONTINUOUS VITALS AUTH</p>
+                    </div>
+                </div>
+                <!-- Chip -->
+                <div class="group">
+                    <div class="aspect-[4/5] bg-black border border-border p-8 flex items-center justify-center relative overflow-hidden transition-all duration-700 hover:border-white/50">
+                        <img src="public/image(5).jpg" alt="XIdentity Chip" class="w-full h-full object-cover opacity-30 grayscale group-hover:grayscale-0 group-hover:opacity-60 transition-all duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-microchip text-4xl text-white/10 group-hover:text-xred/40 transition-colors duration-700"></i>
                         </div>
                     </div>
-                    <!-- Tick marks -->
-                    <div class="absolute top-0 left-1/2 w-[1px] h-4 bg-xblue/50 transform -translate-x-1/2"></div>
-                    <div class="absolute bottom-0 left-1/2 w-[1px] h-4 bg-xblue/50 transform -translate-x-1/2"></div>
-                    <div class="absolute left-0 top-1/2 w-4 h-[1px] bg-xblue/50 transform -translate-y-1/2"></div>
-                    <div class="absolute right-0 top-1/2 w-4 h-[1px] bg-xblue/50 transform -translate-y-1/2"></div>
-                    <!-- Label -->
-                    <div class="absolute -bottom-10 left-1/2 transform -translate-x-1/2 text-center">
-                        <p class="text-xblue text-xs font-mono uppercase tracking-widest">IRIS SCAN ACTIVE</p>
+                    <div class="mt-8">
+                        <h4 class="text-lg tracking-[0.2em] font-bold mb-2 text-xred">XIDENTITY CHIP</h4>
+                        <p class="text-gray-500 text-[10px] tracking-widest uppercase">SUBDERMAL IMPLANT (CONCEPT)</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Hardware Products Section -->
-    <section id="hardware" class="py-32 relative z-10 bg-dark border-y border-border">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex justify-between items-end mb-20">
-                <div>
-                    <h3 class="text-white text-xs uppercase tracking-widest mb-4 font-bold">// Form Factors</h3>
-                    <h2 class="text-4xl md:text-5xl font-sans font-light tracking-wide uppercase">Precision <span class="font-bold">Hardware</span></h2>
-                </div>
-                <div class="hidden md:block text-right">
-                    <p class="text-gray-400 text-xs tracking-widest uppercase">Machined from aerospace-grade titanium</p>
-                </div>
+    <!-- Integration -->
+    <section id="ecosystem" class="py-40 relative z-10 border-t border-border">
+        <div class="max-w-7xl mx-auto px-8 md:px-12">
+            <div class="text-center mb-24 reveal">
+                <h3 class="text-white text-[10px] font-bold tracking-[0.3em] mb-6">// THE MASTER KEY</h3>
+                <h2 class="text-4xl md:text-6xl font-light tracking-tight mb-8">UNIVERSAL <span class="font-bold">INTEGRATION.</span></h2>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Product 1: Card -->
-                <div class="group cursor-pointer">
-                    <div class="h-96 bg-black border border-border mb-6 relative overflow-hidden flex items-center justify-center">
-                        <!-- XIdentity NFC Card Render -->
-                        <div class="absolute inset-0 bg-[url('public/xidentity_card.png')] bg-contain bg-center bg-no-repeat opacity-85 group-hover:opacity-100 transition-all duration-700 group-hover:scale-105"></div>
-                        <!-- Red glow on hover matching the card's red scan line -->
-                        <div class="absolute inset-0 bg-xred/0 group-hover:bg-xred/5 transition-colors duration-700"></div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-                    </div>
-                    <div class="flex justify-between items-start border-t border-border pt-4">
-                        <div>
-                            <h4 class="text-xl font-sans tracking-wide uppercase font-bold mb-1">XIdentity Card</h4>
-                            <p class="text-gray-400 text-xs uppercase tracking-widest">NFC / Quantum Secure Element</p>
-                        </div>
-                    </div>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 reveal">
+                <div class="bg-surface border border-border p-8 text-center hover:border-white transition-all duration-500">
+                    <div class="text-xl font-bold mb-4 tracking-tighter">𝕏 PAY</div>
                 </div>
-
-                <!-- Product 2: Ring -->
-                <div class="group cursor-pointer">
-                    <div class="h-96 bg-black border border-border mb-6 relative overflow-hidden flex items-center justify-center">
-                        <!-- Generated Ring Render -->
-                        <div class="absolute inset-0 bg-[url('public/xidentity_ring.png')] bg-contain bg-center bg-no-repeat opacity-80 group-hover:opacity-100 transition-all duration-700 group-hover:scale-110"></div>
-                        <!-- Subtle cyan glow on hover -->
-                        <div class="absolute inset-0 bg-xblue/0 group-hover:bg-xblue/5 transition-colors duration-700"></div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-                    </div>
-                    <div class="flex justify-between items-start border-t border-border pt-4">
-                        <div>
-                            <h4 class="text-xl font-sans tracking-wide uppercase font-bold mb-1">XIdentity Ring</h4>
-                            <p class="text-gray-400 text-xs uppercase tracking-widest">Continuous Vitals Auth</p>
-                        </div>
-                    </div>
+                <div class="bg-surface border border-border p-8 text-center hover:border-xblue transition-all duration-500">
+                    <div class="text-xl font-bold mb-4 tracking-tighter">GROK</div>
                 </div>
-
-                <!-- Product 3: Chip -->
-                <div class="group cursor-pointer">
-                    <div class="h-96 bg-black border border-border mb-6 relative overflow-hidden flex items-center justify-center">
-                        <!-- Placeholder for Generated Image: "ChatGPT Image May 9, 2026, 06_23_05 AM.png" (Chip render) -->
-                        <div class="absolute inset-0 bg-[url('public/image(5).jpg')] bg-cover bg-center opacity-50 group-hover:opacity-80 transition-opacity duration-700 mix-blend-luminosity grayscale group-hover:grayscale-0"></div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-                        
-                        <div class="relative z-10 transform group-hover:scale-105 transition-transform duration-700">
-                            <!-- SVG Placeholder for Chip -->
-                            <svg class="w-32 h-32 text-white/20 group-hover:text-white/50 transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m14-6h2m-2 6h2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                        </div>
-                    </div>
-                    <div class="flex justify-between items-start border-t border-border pt-4">
-                        <div>
-                            <h4 class="text-xl font-sans tracking-wide uppercase font-bold mb-1 text-xred">XIdentity Chip</h4>
-                            <p class="text-gray-400 text-xs uppercase tracking-widest">Subdermal Implant (Beta)</p>
-                        </div>
-                    </div>
+                <div class="bg-surface border border-border p-8 text-center hover:border-xred transition-all duration-500">
+                    <div class="text-xl font-bold mb-4 tracking-widest">TESLA</div>
+                </div>
+                <div class="bg-surface border border-border p-8 text-center hover:border-white transition-all duration-500">
+                    <div class="text-xl font-bold mb-4 tracking-widest">STARLINK</div>
+                </div>
+                <div class="bg-surface border border-border p-8 text-center hover:border-xred transition-all duration-500">
+                    <div class="text-xl font-bold mb-4 tracking-tighter">NEURALINK</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Ecosystem Integration Section -->
-    <section id="ecosystem" class="py-32 relative z-10">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-20">
-                <h3 class="text-white text-xs uppercase tracking-widest mb-4 font-bold">// The Master Key</h3>
-                <h2 class="text-4xl md:text-5xl font-sans font-light tracking-wide uppercase">Universal <span class="font-bold">Integration</span></h2>
-            </div>
-
-            <div class="relative">
-                <!-- Center Node -->
-                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
-                    <div class="w-24 h-24 bg-black border-2 border-white rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,255,255,0.2)]">
-                        <span class="text-3xl font-sans font-bold">X<span class="text-xred">I</span></span>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
-                    <!-- X Payments -->
-                    <div class="bg-surface border border-border p-8 h-64 flex flex-col justify-between group hover:border-white transition-all duration-300">
-                        <h4 class="text-2xl font-bold font-sans">𝕏 Payments</h4>
-                        <div>
-                            <div class="w-full h-[1px] bg-border mb-4 group-hover:bg-white transition-colors duration-300"></div>
-                            <p class="text-gray-400 text-xs uppercase tracking-widest">Instant friction-less transaction authorization without pins or secondary devices.</p>
-                        </div>
-                    </div>
-
-                    <!-- xAI / Grok -->
-                    <div class="bg-surface border border-border p-8 h-64 flex flex-col justify-between group hover:border-xblue transition-all duration-300 mt-0 lg:mt-12">
-                        <h4 class="text-2xl font-bold font-sans">xAI / Grok</h4>
-                        <div>
-                            <div class="w-full h-[1px] bg-border mb-4 group-hover:bg-xblue transition-colors duration-300"></div>
-                            <p class="text-gray-400 text-xs uppercase tracking-widest">Personalized AI context boundaries secured by physical presence.</p>
-                        </div>
-                    </div>
-
-                    <!-- Tesla -->
-                    <div class="bg-surface border border-border p-8 h-64 flex flex-col justify-between group hover:border-xred transition-all duration-300">
-                        <h4 class="text-2xl font-bold font-sans tracking-widest">TESLA</h4>
-                        <div>
-                            <div class="w-full h-[1px] bg-border mb-4 group-hover:bg-xred transition-colors duration-300"></div>
-                            <p class="text-gray-400 text-xs uppercase tracking-widest">Walk-away locking, profile loading, and FSD authorization.</p>
-                        </div>
-                    </div>
-
-                    <!-- Neuralink / Starlink -->
-                    <div class="bg-surface border border-border p-8 h-64 flex flex-col justify-between group hover:border-white transition-all duration-300 mt-0 lg:mt-12">
-                        <h4 class="text-2xl font-bold font-sans">Neuralink</h4>
-                        <div>
-                            <div class="w-full h-[1px] bg-border mb-4 group-hover:bg-white transition-colors duration-300"></div>
-                            <p class="text-gray-400 text-xs uppercase tracking-widest">Base-layer read/write authentication for high-bandwidth BCI.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Security & Tech Specs -->
-    <section id="security" class="py-32 relative z-10 bg-dark border-y border-border">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex flex-col lg:flex-row gap-16">
-                <div class="lg:w-1/3">
-                    <h2 class="text-4xl font-sans font-light tracking-wide uppercase mb-6">Absolute <span class="font-bold block">Security</span></h2>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-8">We assume all networks are compromised. We assume all classical encryption will be broken. XIdentity is built for the post-quantum paradigm.</p>
-                    <a href="#" class="text-white text-xs uppercase tracking-widest border-b border-white pb-1 hover:text-xred hover:border-xred transition-colors duration-300">Read the Whitepaper</a>
-                </div>
-                
-                <div class="lg:w-2/3">
-                    <div class="border-t border-border">
-                        <!-- Tech Item -->
-                        <div class="py-6 border-b border-border flex flex-col md:flex-row md:items-center justify-between group">
-                            <h4 class="text-lg font-bold font-sans uppercase tracking-wider mb-2 md:mb-0 group-hover:text-xblue transition-colors duration-300">Post-Quantum Cryptography</h4>
-                            <p class="text-gray-400 text-sm md:w-1/2 font-mono">Kyber-1024 & Dilithium-5 Implementation</p>
-                        </div>
-                        <!-- Tech Item -->
-                        <div class="py-6 border-b border-border flex flex-col md:flex-row md:items-center justify-between group">
-                            <h4 class="text-lg font-bold font-sans uppercase tracking-wider mb-2 md:mb-0 group-hover:text-xblue transition-colors duration-300">Air-Gapped Processing</h4>
-                            <p class="text-gray-400 text-sm md:w-1/2 font-mono">EAL7+ Certified Secure Enclave</p>
-                        </div>
-                        <!-- Tech Item -->
-                        <div class="py-6 border-b border-border flex flex-col md:flex-row md:items-center justify-between group">
-                            <h4 class="text-lg font-bold font-sans uppercase tracking-wider mb-2 md:mb-0 group-hover:text-xblue transition-colors duration-300">Liveness Detection</h4>
-                            <p class="text-gray-400 text-sm md:w-1/2 font-mono">Multi-modal AI Sensor Fusion</p>
-                        </div>
-                        <!-- Tech Item -->
-                        <div class="py-6 border-b border-border flex flex-col md:flex-row md:items-center justify-between group">
-                            <h4 class="text-lg font-bold font-sans uppercase tracking-wider mb-2 md:mb-0 group-hover:text-xblue transition-colors duration-300">Anti-Tamper Hardware</h4>
-                            <p class="text-gray-400 text-sm md:w-1/2 font-mono">Active Mesh Zeroization triggers</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Vision / Early Access -->
-    <section id="vision" class="py-40 relative z-10 flex items-center justify-center text-center overflow-hidden">
-        <div class="absolute inset-0 bg-[url('public/ultra-premium-wordmark-logo-for-xidentit_NlGtmbOzXfmvhstl5Qhc5Q_XRpVXBFKS06SWzgEW5YHzQ_cover.jpeg')] bg-cover bg-center opacity-10 grayscale"></div>
-        <div class="absolute inset-0 bg-black/60"></div>
+    <!-- Vision -->
+    <section id="vision" class="py-60 relative z-10 overflow-hidden flex items-center justify-center text-center">
+        <div class="absolute inset-0 bg-[url('public/ultra-premium-wordmark-logo-for-xidentit_NlGtmbOzXfmvhstl5Qhc5Q_XRpVXBFKS06SWzgEW5YHzQ_cover.jpeg')] bg-cover bg-center opacity-5 grayscale"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
         
-        <div class="relative z-10 max-w-4xl mx-auto px-6" id="early-access">
-            <p class="text-xred text-xs uppercase tracking-widest font-mono font-bold mb-6">// The X Ecosystem Security Layer</p>
-            <h2 class="text-5xl md:text-7xl font-sans font-bold tracking-tighter uppercase mb-6">Multiplanetary<br><span class="text-xred">Ready.</span></h2>
-            <p class="text-gray-300 text-base md:text-lg font-body max-w-2xl mx-auto mb-6">The future of human civilization — across Earth, Mars, and beyond — demands an identity protocol bound to physics, not to borders, servers, or corporations.</p>
-            <p class="text-gray-500 text-sm font-mono max-w-xl mx-auto mb-12 tracking-wider">XIdentity is architected to be the sovereign security layer for the entire X ecosystem: from X Payments transactions to Neuralink BCI authentication, from Grok AI sessions to Tesla vehicle access — unified under one quantum-biometric root of trust.</p>
+        <div class="relative z-10 max-w-4xl mx-auto px-8 reveal" id="early-access">
+            <h3 class="text-xred text-[10px] font-bold tracking-[0.4em] mb-12">// THE FINAL FRONTIER</h3>
+            <h2 class="text-5xl md:text-[7rem] font-bold tracking-tighter leading-none mb-12 uppercase">MULTIPLANETARY <br><span class="text-xred">READY.</span></h2>
+            <p class="text-gray-400 text-sm md:text-base tracking-[0.2em] leading-loose mb-20 max-w-2xl mx-auto">
+                IDENTITY BOUND TO PHYSICS, NOT TO BORDERS. <br>SECURE YOUR PLACE ON THE GENESIS BLOCK.
+            </p>
             
-            <form class="flex flex-col sm:flex-row max-w-lg mx-auto border border-xred/50 bg-black/50 backdrop-blur-md mb-4">
-                <input type="email" placeholder="ENTER YOUR EMAIL" class="bg-transparent text-white px-6 py-4 outline-none w-full font-mono text-sm uppercase tracking-widest placeholder-gray-600 focus:bg-white/5 transition-colors duration-300" required>
-                <button type="submit" class="bg-xred text-black font-bold px-8 py-4 text-xs uppercase tracking-widest hover:bg-white transition-colors duration-300 sm:w-auto w-full">
-                    Request Access
+            <form class="flex flex-col sm:flex-row max-w-lg mx-auto border border-border bg-black/50 backdrop-blur-xl group hover:border-xred transition-colors duration-500">
+                <input type="email" placeholder="ENTER YOUR EMAIL" class="bg-transparent text-white px-8 py-5 outline-none w-full font-sans text-[10px] tracking-widest placeholder-gray-700 uppercase focus:bg-white/5 transition-all duration-500" required>
+                <button type="submit" class="bg-xred text-white font-bold px-12 py-5 text-[10px] tracking-widest uppercase hover:bg-white hover:text-black transition-all duration-500">
+                    JOIN
                 </button>
             </form>
-            <p class="text-gray-600 text-xs font-mono uppercase tracking-widest">Genesis cohort — invite only &nbsp;·&nbsp; Production Q4 2026</p>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-black py-12 border-t border-border relative z-10">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
-            <div class="mb-6 md:mb-0">
-                <span class="text-xl font-sans font-bold tracking-widest text-white">XIDENTITY</span>
-                <p class="text-gray-600 text-xs uppercase tracking-widest mt-2">&copy; 2026 XIdentity LLC. All rights reserved.</p>
-            </div>
-            
-            <div class="flex space-x-6">
-                <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors duration-300"><i class="fab fa-x-twitter"></i></a>
-                <a href="#" class="text-gray-500 hover:text-white text-sm transition-colors duration-300"><i class="fab fa-github"></i></a>
-            </div>
-            
-            <div class="flex space-x-6 mt-6 md:mt-0">
-                <a href="#" class="text-gray-600 hover:text-white text-xs uppercase tracking-widest transition-colors duration-300">Privacy</a>
-                <a href="#" class="text-gray-600 hover:text-white text-xs uppercase tracking-widest transition-colors duration-300">Terms</a>
-                <a href="#" class="text-gray-600 hover:text-white text-xs uppercase tracking-widest transition-colors duration-300">Legal</a>
+    <footer class="bg-black py-24 border-t border-border relative z-10">
+        <div class="max-w-7xl mx-auto px-8 md:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-start space-y-12 md:space-y-0">
+                <div>
+                    <span class="text-xl font-bold tracking-[0.4em] text-white">XIDENTITY</span>
+                    <p class="text-gray-600 text-[10px] tracking-widest uppercase mt-4">© 2026 XIDENTITY LLC. ALL RIGHTS RESERVED.</p>
+                </div>
+                
+                <div class="flex space-x-24">
+                    <div class="flex flex-col space-y-4">
+                        <span class="text-[10px] text-white font-bold tracking-widest uppercase mb-2">Legal</span>
+                        <a href="#" class="text-gray-600 text-[10px] tracking-widest uppercase hover:text-white transition-colors">Privacy</a>
+                        <a href="#" class="text-gray-600 text-[10px] tracking-widest uppercase hover:text-white transition-colors">Terms</a>
+                    </div>
+                    <div class="flex flex-col space-y-4">
+                        <span class="text-[10px] text-white font-bold tracking-widest uppercase mb-2">Connect</span>
+                        <a href="#" class="text-gray-600 text-[10px] tracking-widest uppercase hover:text-white transition-colors">X / Twitter</a>
+                        <a href="#" class="text-gray-600 text-[10px] tracking-widest uppercase hover:text-white transition-colors">GitHub</a>
+                    </div>
+                </div>
             </div>
         </div>
     </footer>
